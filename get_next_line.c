@@ -19,7 +19,7 @@ char	*reading(int fd, char *res)
 	char	*buffer;
 
 	read_bytes = 1;
-	buffer = malloc(BUFFER_SIZE + 1);
+	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (buffer == NULL)
 		return (NULL);
 	while (read_bytes > 0 && !ft_strchr(res, '\n'))
