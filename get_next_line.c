@@ -6,7 +6,7 @@
 /*   By: rtouirta <rtouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 18:00:28 by rtouirta          #+#    #+#             */
-/*   Updated: 2026/12/14 16:40:53 by rtouirta         ###   ########.fr       */
+/*   Updated: 2026/12/22 18:28:21 by rtouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,10 +42,10 @@ char	*reading(int fd, char *res)
 
 char	*get_next_line(int fd)
 {
-	static char *res;
-	int i;
-	char *line;
-	char *tmp;
+	static char	*res;
+	int			i;
+	char		*line;
+	char		*tmp;
 
 	i = 0;
 	if (fd < 0 || BUFFER_SIZE <= 0)
@@ -58,9 +58,7 @@ char	*get_next_line(int fd)
 		return (NULL);
 	}
 	while (res[i] != '\n' && res[i])
-	{
 		i++;
-	}
 	line = ft_substr(res, 0, i + 1);
 	tmp = ft_substr(res, i + 1, ft_strlen(res));
 	free(res);
