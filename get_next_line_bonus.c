@@ -12,7 +12,7 @@
 
 #include "get_next_line_bonus.h"
 
-char	*reading(int fd, char *res)
+static char	*reading(int fd, char *res)
 {
 	int		read_bytes;
 	char	*tmp;
