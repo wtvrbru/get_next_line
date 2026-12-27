@@ -6,7 +6,7 @@
 /*   By: rtouirta <rtouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 12:25:51 by rtouirta          #+#    #+#             */
-/*   Updated: 2026/12/25 20:27:30 by rtouirta         ###   ########.fr       */
+/*   Updated: 2026/12/27 05:57:38 by rtouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	i = 0;
 	while (i < len)
 		copy[i++] = s[start++];
-	if(i == 0)
+	if (i == 0)
 	{
 		free(copy);
 		return (NULL);

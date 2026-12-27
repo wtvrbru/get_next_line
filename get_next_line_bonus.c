@@ -6,11 +6,17 @@
 /*   By: rtouirta <rtouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 12:25:56 by rtouirta          #+#    #+#             */
-/*   Updated: 2026/12/25 14:20:33 by rtouirta         ###   ########.fr       */
+/*   Updated: 2026/12/27 05:56:59 by rtouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
+
+char	*clean(char *res)
+{
+	free(res);
+	return (NULL);
+}
 
 static char	*reading(int fd, char *res)
 {
@@ -21,7 +27,7 @@ static char	*reading(int fd, char *res)
 	read_bytes = 1;
 	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (buffer == NULL)
-		return (NULL);
+		return (clean(res));
 	while (read_bytes > 0 && !ft_strchr(res, '\n'))
 	{
 		read_bytes = read(fd, buffer, BUFFER_SIZE);
@@ -48,7 +54,7 @@ char	*get_next_line(int fd)
 	char		*tmp;
 
 	i = 0;
-	if (fd < 0 || BUFFER_SIZE <= 0)
+	if (fd < 0 || BUFFER_SIZE <= 0 || fd >= FD_SETSIZE)
 		return (NULL);
 	res[fd] = reading(fd, res[fd]);
 	if (!res[fd] || res[fd][0] == 0)

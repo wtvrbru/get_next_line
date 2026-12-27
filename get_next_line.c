@@ -6,13 +6,19 @@
 /*   By: rtouirta <rtouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 18:00:28 by rtouirta          #+#    #+#             */
-/*   Updated: 2026/12/25 20:23:02 by rtouirta         ###   ########.fr       */
+/*   Updated: 2026/12/27 05:55:39 by rtouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-static char	*reading(int fd, char *res)
+char	*clean(char *res)
+{
+	free(res);
+	return (NULL);
+}
+
+char	*reading(int fd, char *res)
 {
 	int		read_bytes;
 	char	*tmp;
@@ -21,7 +27,7 @@ static char	*reading(int fd, char *res)
 	read_bytes = 1;
 	buffer = malloc((size_t)BUFFER_SIZE + 1);
 	if (buffer == NULL)
-		return (NULL);
+		return (clean(res));
 	while (read_bytes > 0 && !ft_strchr(res, '\n'))
 	{
 		read_bytes = read(fd, buffer, BUFFER_SIZE);
