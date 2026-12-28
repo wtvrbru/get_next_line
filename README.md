@@ -142,7 +142,7 @@ With `BUFFER_SIZE` 20, the first call reads the whole file at once, returns `hel
  
 ### Bonus: several file descriptors
  
-The bonus replaces the single stash with `static char *res[FD_SETSIZE]`, a single static array with one stash per file descriptor, indexed by the fd. The fd is the slot number, like in the kernel's fd table. This way reading fd 3, then fd 4, then fd 3 again does not mix their leftover text. `FD_SETSIZE` is 1024, the usual per-process limit on open fds, and any `fd` outside `0 <= fd < FD_SETSIZE` returns `NULL` before the array is touched. The helper `reading` is unchanged: it receives one stash (`res[fd]`) and does not know about the array.
+The bonus replaces the single stash with `static char *res[MAX]`, a single static array with one stash per file descriptor, indexed by the fd. The fd is the slot number, like in the kernel's fd table. This way reading fd 3, then fd 4, then fd 3 again does not mix their leftover text. `MAX` is 1024, the usual per-process limit on open fds, and any `fd` outside `0 <= fd < MAX` returns `NULL` before the array is touched. The helper `reading` is unchanged: it receives one stash (`res[fd]`) and does not know about the array.
  
 ## Resources
  
