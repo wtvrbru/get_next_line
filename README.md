@@ -126,9 +126,9 @@ File `hello\nworld\n`, `BUFFER_SIZE` 3:
  
 | Call | Reads | Stash after reading | Returned | Stash after |
 |---|---|---|---|---|
-| 1 | `hel`, `lo\n` | `hello\n` | `hello\n` | `` (empty) |
-| 2 | `wor`, `ld\n` | `world\n` | `world\n` | `` (empty) |
-| 3 | `read` returns 0 | `` (empty) | `NULL` | `NULL` |
+| 1 | `hel`, `lo\n` | `hello\n` | `hello\n` | `NULL` |
+| 2 | `wor`, `ld\n` | `world\n` | `world\n` | ``NULL` |
+| 3 | `read` returns 0 | `(empty)` | `NULL` | `NULL` |
  
 With `BUFFER_SIZE` 20, the first call reads the whole file at once, returns `hello\n`, and keeps `world\n` in the stash. The second call finds a `\n` already in the stash and returns `world\n` without calling `read`.
  
@@ -142,7 +142,7 @@ With `BUFFER_SIZE` 20, the first call reads the whole file at once, returns `hel
  
 ### Bonus: several file descriptors
  
-The bonus replaces the single stash with `static char *res[MAX]`, a single static array with one stash per file descriptor, indexed by the fd. The fd is the slot number, like in the kernel's fd table. This way reading fd 3, then fd 4, then fd 3 again does not mix their leftover text. `MAX` is 1024, the usual per-process limit on open fds, and any `fd` outside `0 <= fd < MAX` returns `NULL` before the array is touched. The helper `reading` is unchanged: it receives one stash (`res[fd]`) and does not know about the array.
+The bonus replaces the single stash with `static char *res[FD_SETSIZE]`, a single static array with one stash per file descriptor, indexed by the fd. The fd is the slot number, like in the kernel's fd table. This way reading fd 3, then fd 4, then fd 3 again does not mix their leftover text. `FD_SETSIZE` is 1024, the usual per-process limit on open fds, and any `fd` outside `0 <= fd < FD_SETSIZE` returns `NULL` before the array is touched. The helper `reading` is unchanged: it receives one stash (`res[fd]`) and does not know about the array.
  
 ## Resources
  
@@ -155,7 +155,7 @@ The bonus replaces the single stash with `static char *res[MAX]`, a single stati
  
 ### Use of AI
  
-AI (Claude) was used as a **tutor**, not to produce the project:
+AI was used as a **tutor**, not to produce the project:
  
 - **Concepts:** explaining static variables, stack vs heap, file descriptors and the kernel tables behind them (fd table, open file table, inodes), what `read` returns and how the offset works, `BUFFER_SIZE` and `-D`, signed `char` and why the bonus needs an array of stashes.
 - **Review:** pointing out bugs in my own code as I wrote it (leaks on read error, `NULL` first call,I made the fixes myself.
