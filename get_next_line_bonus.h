@@ -14,12 +14,15 @@
 # define GET_NEXT_LINE_BONUS_H
 
 # include <stdlib.h>
-# include <sys/select.h>
 # include <unistd.h>
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
 # endif
+
+# ifndef MAX
+#  define MAX 1024
+# end if
 
 char	*get_next_line(int fd);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
