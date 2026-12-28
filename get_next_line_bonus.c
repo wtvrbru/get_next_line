@@ -48,13 +48,13 @@ static char	*reading(int fd, char *res)
 
 char	*get_next_line(int fd)
 {
-	static char	*res[FD_SETSIZE];
+	static char	*res[MAX];
 	int			i;
 	char		*line;
 	char		*tmp;
 
 	i = 0;
-	if (fd < 0 || BUFFER_SIZE <= 0 || fd >= FD_SETSIZE)
+	if (fd < 0 || BUFFER_SIZE <= 0 || fd >= MAX)
 		return (NULL);
 	res[fd] = reading(fd, res[fd]);
 	if (!res[fd] || res[fd][0] == 0)
